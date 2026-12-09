@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#8b261d">
+
+  <!-- SEO-метатеги -->
+  <title id="pageTitle">Відкрита Острозька Біблія (1581) — Читати онлайн церковнослов'янською мовою</title>
+  <meta id="metaDescription" name="description" content="Відкрита Острозька Біблія 1581 року онлайн. Зручне читання книг Святого Письма (Євангеліє, Псалтир, Премудрість Соломона, Пісня Пісень) автентичними церковнослов'янськими шрифтами Vilnius, Fedorovsk та Ponomar.">
+  <meta name="keywords" content="Острозька Біблія, Острозька Біблія читати онлайн, церковнослов'янська мова, шрифт Vilnius, шрифт Fedorovsk, Ponomar, OpenOstrogBible, Євангеліє церковнослов'янською, Псалтир">
+  <meta name="author" content="slovjinika">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://slovjinika.github.io/OpenOstrogBible/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Відкрита Острозька Біблія">
+  <meta property="og:title" content="Відкрита Острозька Біблія — Онлайн читання">
+  <meta property="og:description" content="Читайте оцифровані книги Острозької Біблії (1581) онлайн зі справжніми церковнослов'янськими шрифтами Vilnius, Fedorovsk та Ponomar.">
+  <meta property="og:url" content="https://slovjinika.github.io/OpenOstrogBible/">
+  <meta property="og:locale" content="uk_UA">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Відкрита Острозька Біблія — Онлайн читання">
+  <meta name="twitter:description" content="Оцифрована Острозька Біблія з автентичними шрифтами Vilnius, Fedorovsk та Ponomar.">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Відкрита Острозька Біблія",
+    "alternateName": "OpenOstrogBible",
+    "url": "https://slovjinika.github.io/OpenOstrogBible/",
+    "description": "Вебдодаток для онлайн-читання книг Острозької Біблії 1581 року з підтримкою автентичних церковнослов'янських шрифтів.",
+    "applicationCategory": "ReferenceApplication",
+    "operatingSystem": "All",
+    "inLanguage": ["cu", "uk", "en", "be", "ru", "bg", "mk", "sr", "hr", "cs", "sk"],
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "isBasedOn": {
+      "@type": "Book",
+      "name": "Острозька Біблія",
+      "datePublished": "1581",
+      "author": {
+        "@type": "Person",
+        "name": "Іван Федоров"
+      }
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Ponomar&display=swap" rel="stylesheet">
+
+  <style>
+    @font-face {
+      font-family: 'Vilnius';
+      src: local('Vilnius'),
+           local('Vilnius Regular'),
+           url('./fonts/Vilnius/otf/Vilnius.otf') format('opentype'),
+           url('https://raw.githubusercontent.com/typiconman/fonts-cu/master/Vilnius/Vilnius.otf') format('opentype');
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Fedorovsk';
+      src: local('Fedorovsk'),
+           local('Fedorovsk Regular'),
+           local('Fedorovsk Unicode'),
+           url('./fonts/Fedorovsk/otf/Fedorovsk.otf') format('opentype'),
+           url('https://raw.githubusercontent.com/typiconman/fonts-cu/master/Fedorovsk/Fedorovsk.otf') format('opentype');
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Ponomar';
+      src: local('Ponomar'),
+           local('Ponomar Unicode'),
+           url('./fonts/Ponomar/otf/Ponomar.otf') format('opentype'),
+           url('https://fonts.gstatic.com/s/ponomar/v1/Ponomar-Regular.ttf') format('truetype');
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Monomakh';
+      src: local('Monomakh'),
+           local('Monomakh Unicode'),
+           url('./fonts/Monomakh/otf/Monomakh.otf') format('opentype'),
+           url('./fonts/Monomakh/otf/MonomakhUnicode.otf') format('opentype'),
+           url('https://raw.githubusercontent.com/typiconman/fonts-cu/master/Monomakh/MonomakhUnicode.otf') format('opentype');
+      font-display: swap;
+    }
+
+    :root {
+      --bg-color: #f7f3eb;
+      --surface-color: #ffffff;
+      --text-color: #1f1b18;
+      --muted-color: #6b625a;
+      --accent-color: #8b261d;
+      --accent-hover: #6e1c15;
+      --border-color: #dfd7c8;
+      --active-font: 'Fedorovsk', 'Ponomar', 'Vilnius', 'Monomakh', serif;
+      --font-size: clamp(19px, 2.5vw, 23px);
+    }
+
+    [data-theme="light"] {
+      --bg-color: #f3f4f6;
+      --surface-color: #ffffff;
+      --text-color: #111827;
+      --muted-color: #6b7280;
+      --accent-color: #7c2d12;
+      --accent-hover: #5c210d;
+      --border-color: #e5e7eb;
+    }
+
+    [data-theme="dark"] {
+      --bg-color: #121214;
+      --surface-color: #1c1c1f;
+      --text-color: #e5e0d8;
+      --muted-color: #9ca3af;
+      --accent-color: #e05a54;
+      --accent-hover: #f0716b;
+      --border-color: #2e2e33;
+    }
+
+    [data-theme="amber"] {
+      --bg-color: #1a140e;
+      --surface-color: #241c14;
+      --text-color: #f3dfc1;
+      --muted-color: #b59d7e;
+      --accent-color: #e09145;
+      --accent-hover: #efa358;
+      --border-color: #3a2d20;
+    }
+
+    [data-theme="nord"] {
+      --bg-color: #1e2430;
+      --surface-color: #272f3f;
+      --text-color: #e5e9f0;
+      --muted-color: #9aa5b8;
+      --accent-color: #88c0d0;
+      --accent-hover: #a3d2e0;
+      --border-color: #394357;
+    }
+
+    [data-theme="forest"] {
+      --bg-color: #eef2eb;
+      --surface-color: #fbfdf9;
+      --text-color: #1b281e;
+      --muted-color: #55685a;
+      --accent-color: #2f6645;
+      --accent-hover: #234e34;
+      --border-color: #d2ddd0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background-color: var(--accent-color);
+      z-index: 200;
+      transition: width 0.1s linear;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--surface-color);
+      border-bottom: 1px solid var(--border-color);
+      padding: 10px max(16px, env(safe-area-inset-left)) 10px max(16px, env(safe-area-inset-right));
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      transition: transform 0.25s ease, background-color 0.2s ease;
+    }
+
+    header.nav-hidden {
+      transform: translateY(-100%);
+    }
+
+    .toolbar {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--accent-color);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    select, button {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      min-height: 40px;
+      padding: 6px 12px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    select {
+      max-width: 100%;
+    }
+
+    select:focus, button:focus, button:hover, select:hover {
+      border-color: var(--accent-color);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-icon {
+      min-width: 40px;
+      padding: 6px 10px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 820px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+    }
+
+    .book-card {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: clamp(22px, 5vw, 48px) clamp(18px, 6vw, 56px);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+    }
+
+    .book-meta {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted-color);
+      margin-bottom: 6px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .book-title {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--accent-color);
+      font-size: clamp(1.35rem, 3vw, 1.85rem);
+      line-height: 1.35;
+      text-align: center;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+      font-weight: 600;
+    }
+
+    .text-content {
+      font-family: var(--active-font);
+      font-size: var(--font-size);
+      line-height: 1.8;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      font-feature-settings: "liga" 1, "ccmp" 1, "mark" 1, "mkmk" 1;
+    }
+
+    .status {
+      text-align: center;
+      padding: 48px 16px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 1rem;
+      color: var(--muted-color);
+    }
+
+    .error {
+      color: var(--accent-color);
+    }
+
+    .project-info {
+      margin-top: 24px;
+      padding: 24px 28px;
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: var(--muted-color);
+    }
+
+    .project-info h2 {
+      font-size: 1.15rem;
+      color: var(--text-color);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .project-info p {
+      margin-bottom: 10px;
+    }
+
+    .project-info p:last-child {
+      margin-bottom: 0;
+    }
+
+    .project-info p.blessing {
+      color: var(--accent-color);
+      font-weight: 600;
+      margin-top: 14px;
+    }
+
+    .scroll-top {
+      position: fixed;
+      bottom: max(20px, env(safe-area-inset-bottom));
+      right: max(20px, env(safe-area-inset-right));
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--accent-color);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s, background-color 0.2s;
+      z-index: 90;
+    }
+
+    .scroll-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .scroll-top:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted-color);
+      padding: 16px 16px max(28px, env(safe-area-inset-bottom));
+    }
+
+    footer a {
+      color: var(--accent-color);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+
+      .brand {
+        justify-content: space-between;
+      }
+
+      .controls {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      #bookSelect,
+      #fontSelect {
+        grid-column: 1 / -1;
+      }
+
+      .btn-group {
+        width: 100%;
+      }
+
+      .btn-group button {
+        flex: 1;
+      }
+
+      main {
+        margin: 16px auto 36px;
+        padding: 0 10px;
+      }
+
+      .book-card {
+        border-radius: 10px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .controls {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+  <header id="topHeader">
+    <div class="toolbar">
+      <a href="#top" class="brand" id="brandLink">
+        <span>☦ <span id="brandText">Відкрита Острозька Біблія</span></span>
+      </a>
+
+      <nav class="controls" id="controlsNav">
+        <select id="langSelect" aria-label="Language / Мова">
+          <option value="uk">Українська</option>
+          <option value="en">English</option>
+          <option value="be">Беларуская</option>
+          <option value="ru">Русский</option>
+          <option value="bg">Български</option>
+          <option value="mk">Македонски</option>
+          <option value="sr">Српски</option>
+          <option value="hr">Hrvatski</option>
+          <option value="cs">Čeština</option>
+          <option value="sk">Slovenčina</option>
+        </select>
+
+        <select id="bookSelect"></select>
+        <select id="fontSelect"></select>
+
+        <div class="btn-group">
+          <button id="fontDec" class="btn-icon">A−</button>
+          <button id="fontInc" class="btn-icon">A+</button>
+        </div>
+
+        <select id="themeSelect"></select>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <article class="book-card">
+      <div class="book-meta" id="bookMeta"></div>
+      <h1 class="book-title" id="bookHeading"></h1>
+      <div id="readerContent" class="text-content" lang="cu">
+        <div class="status" id="initialStatus"></div>
+      </div>
+    </article>
+
+    <section class="project-info" id="projectInfoSection">
+      <h2 id="aboutTitle"></h2>
+      <div id="aboutBody"></div>
+    </section>
+  </main>
+
+  <button class="scroll-top" id="scrollTopBtn">↑</button>
+
+  <footer id="footerText"></footer>
+
+  <script>
+    const REPO_RAW_BASE = 'https://raw.githubusercontent.com/slovjinika/OpenOstrogBible/main/';
+
+    const I18N = {
+      uk: {
+        brand: 'Відкрита Острозька Біблія',
+        brandAria: 'На початок сторінки',
+        navAria: 'Налаштування читання',
+        bookAria: 'Оберіть книгу',
+        fontAria: 'Оберіть шрифт',
+        themeAria: 'Оберіть тему оформлення',
+        langAria: 'Оберіть мову інтерфейсу',
+        decTitle: 'Зменшити шрифт',
+        decAria: 'Зменшити розмір шрифту',
+        incTitle: 'Збільшити шрифт',
+        incAria: 'Збільшити розмір шрифту',
+        topTitle: 'На початок',
+        topAria: 'Прокрутити на початок сторінки',
+        meta: 'Острозька Біблія • Видання Івана Федорова (1581)',
+        loading: 'Завантаження тексту з репозиторію...',
+        loadingShort: 'Завантаження тексту...',
+        error: 'Не вдалося завантажити файл <b>{file}</b>.<br>Перевірте підключення до інтернету або наявність файлу в репозиторії.',
+        titleSuffix: 'Відкрита Острозька Біблія (1581)',
+        defaultDesc: 'Відкрита Острозька Біблія 1581 року онлайн. Зручне читання книг Святого Письма церковнослов'янською мовою з автентичними шрифтами.',
+        aboutTitle: 'Про проєкт «Відкрита Острозька Біблія»',
+        aboutParagraphs: [
+          'Острозька Біблія — перше повне друковане видання Біблії церковнослов'янською мовою, яке було надруковане першодрукарем Іваном Федоровим у 1581 році.',
+          'Автор проєкту, раб Божий Роман, займається порятунком та відновленням давньоправославних книг, щоб зберегти їх для майбутніх поколінь.',
+          'Понад чотири роки кропіткої роботи було витрачено на перенабір, в результаті якого було набрано понад мільйон символів. Книги перенабрані у юнікодному трансформаційному восьмибітному форматі (UTF-8, ISO 639-2 chu), що гарантує відображення всіх необхідних символів, зокрема тих, що відсутні у звичайних шрифтах, забезпечуючи точне відтворення тексту оригіналу.',
+          'Оскільки оригінальний текст був набраний шрифтом, який для сучасності занадто важкий для сприйняття, тепер можна легко змінювати шрифт на більш розбірливий та зручний для читання, що значно полегшить сприйняття інформації.',
+          'Це відкриває нові можливості для дослідників, роблячи можливим легке зіставлення тексту з іншими перекладами Біблії, що сприятиме глибшому розумінню історичного та лінгвістичного контексту. Більше того, будь-яку помилку буде легко виправити завдяки відкритому доступу до коду на Ґітхабі.',
+          'Якщо у вас є можливість профінансувати якісний друк на професійному обладнанні або допомогти розповсюдити інформацію про мою роботу, я буду вам вдячний за будь-яку підтримку.',
+          'Дякую за увагу. Спаси вас Христос.'
+        ],
+        footerPrefix: 'Вихідні тексти:',
+        footerSuffix: '• Ліцензія CC BY-SA 4.0',
+        books: {
+          '01-Matt.txt': 'Євангеліє від Матфея',
+          '02-Mark.txt': 'Євангеліє від Марка',
+          '03-Luke.txt': 'Євангеліє від Луки',
+          '04-Jonh.txt': 'Євангеліє від Іоанна',
+          'ps.txt': 'Псалтир',
+          '22-Wis.txt': 'Премудрість Соломона',
+          '24-Song.txt': 'Пісня Пісень',
+          'Gos_Apoc.txt': 'Євангельські читання / Апокаліпсис'
+        },
+        fonts: {
+          fedorovsk: 'Шрифт: Fedorovsk (Федоровський)',
+          ponomar: 'Шрифт: Ponomar (Синодальний)',
+          vilnius: 'Шрифт: Vilnius (Острозький)'
+        },
+        themes: {
+          sepia: '📜 Пергамент',
+          light: '☀️ Світла',
+          dark: '🌙 Темна',
+          amber: '🕯️ Теплий вечір',
+          nord: '❄️ Сутінки',
+          forest: '🌿 Лісова'
+        }
+      },
+      en: {
+        brand: 'Open Ostrog Bible',
+        brandAria: 'Back to top',
+        navAria: 'Reading settings',
+        bookAria: 'Select a book',
+        fontAria: 'Select a font',
+        themeAria: 'Select a color theme',
+        langAria: 'Select interface language',
+        decTitle: 'Decrease font size',
+        decAria: 'Decrease font size',
+        incTitle: 'Increase font size',
+        incAria: 'Increase font size',
+        topTitle: 'Back to top',
+        topAria: 'Scroll back to top',
+        meta: 'Ostrog Bible • Ivan Fyodorov Edition (1581)',
+        loading: 'Loading text from repository...',
+        loadingShort: 'Loading text...',
+        error: 'Failed to load file <b>{file}</b>.<br>Check your internet connection or verify the file exists in the repository.',
+        titleSuffix: 'Open Ostrog Bible (1581)',
+        defaultDesc: 'Open Ostrog Bible (1581) online reader in Church Slavonic with authentic historic and liturgical fonts.',
+        aboutTitle: 'About the “Open Ostrog Bible” Project',
+        aboutParagraphs: [
+          'The Ostrog Bible is the first complete printed edition of the Bible in Church Slavonic, printed by the pioneer printer Ivan Fyodorov in 1581.',
+          'The author of the project, Servant of God Roman, is dedicated to rescuing and restoring ancient Orthodox books to preserve them for future generations.',
+          'Over four years of painstaking work were spent retyping the text, resulting in more than one million characters entered. The books have been transcribed in UTF-8 Unicode format (ISO 639-2 chu), guaranteeing the display of all required characters—including those absent from standard fonts—and ensuring an accurate reproduction of the original text.',
+          'Because the original text was typeset in a typeface that is overly difficult for modern readers to parse, you can now easily switch to a clearer, more legible font that makes reading far more comfortable.',
+          'This opens up new opportunities for researchers, enabling easy comparison of the text with other Bible translations and fostering a deeper understanding of its historical and linguistic context. Moreover, any error can be easily corrected thanks to open access to the source code on GitHub.',
+          'If you are able to help fund high-quality printing on professional equipment or help spread the word about this work, I would be grateful for any support.',
+          'Thank you for your attention. May Christ save you.'
+        ],
+        footerPrefix: 'Source texts:',
+        footerSuffix: '• CC BY-SA 4.0 License',
+        books: {
+          '01-Matt.txt': 'Gospel of Matthew',
+          '02-Mark.txt': 'Gospel of Mark',
+          '03-Luke.txt': 'Gospel of Luke',
+          '04-Jonh.txt': 'Gospel of John',
+          'ps.txt': 'Psalter',
+          '22-Wis.txt': 'Wisdom of Solomon',
+          '24-Song.txt': 'Song of Songs',
+          'Gos_Apoc.txt': 'Gospel Readings / Apocalypse'
+        },
+        fonts: {
+          fedorovsk: 'Font: Fedorovsk (Fyodorov)',
+          ponomar: 'Font: Ponomar (Synodal)',
+          vilnius: 'Font: Vilnius (Ostrog)'
+        },
+        themes: {
+          sepia: '📜 Parchment',
+          light: '☀️ Light',
+          dark: '🌙 Dark',
+          amber: '🕯️ Warm Amber',
+          nord: '❄️ Twilight Slate',
+          forest: '🌿 Forest'
+        }
+      },
+      be: {
+        brand: 'Адкрытая Астрожская Біблія',
+        brandAria: 'У пачатак старонкі',
+        navAria: 'Налады чытання',
+        bookAria: 'Абярыце кнігу',
+        fontAria: 'Абярыце шрыфт',
+        themeAria: 'Абярыце тэму афармлення',
+        langAria: 'Абярыце мову інтэрфейсу',
+        decTitle: 'Паменшыць шрыфт',
+        decAria: 'Паменшыць памер шрыфта',
+        incTitle: 'Павялічыць шрыфт',
+        incAria: 'Павялічыць памер шрыфта',
+        topTitle: 'У пачатак',
+        topAria: 'Пракруціць у пачатак старонкі',
+        meta: 'Астрожская Біблія • Выданне Івана Фёдарава (1581)',
+        loading: 'Загрузка тэксту з рэпазітара...',
+        loadingShort: 'Загрузка тэксту...',
+        error: 'Не ўдалося загрузіць файл <b>{file}</b>.<br>Праверце падключэнне да інтэрнэту або наяўнасць файла ў рэпазітары.',
+        titleSuffix: 'Адкрытая Астрожская Біблія (1581)',
+        defaultDesc: 'Адкрытая Астрожская Біблія 1581 года анлайн на царкоўнаславянскай мове з аўтэнтычнымі шрыфтамі.',
+        aboutTitle: 'Пра праект «Адкрытая Астрожская Біблія»',
+        aboutParagraphs: [
+          'Астрожская Біблія — першае поўнае друкаванае выданне Бібліі на царкоўнаславянскай мове, якое было надрукавана першадрукаром Іванам Фёдаравым у 1581 годзе.',
+          'Аўтар праекта, раб Божы Раман, займаецца выратаваннем і аднаўленнем старажытнаправаслаўных кніг, каб захаваць іх для будучых пакаленняў.',
+          'Больш за чатыры гады карпатлівай працы было выдаткавана на перанабор, у выніку якога было набрана больш за мільён сімвалаў. Кнігі перанабраны ў юнікодным трансфармацыйным васьмібітным фармаце (UTF-8, ISO 639-2 chu), што гарантуе адлюстраванне ўсіх неабходных сімвалаў, у тым ліку тых, якія адсутнічаюць у звычайных шрыфтах, забяспечваючы дакладнае ўзнаўленне тэксту арыгінала.',
+          'Паколькі арыгінальны тэкст быў набраны шрыфтам, які для сучаснасці занадта цяжкі для ўспрымання, цяпер можна лёгка змяняць шрыфт на больш разборлівы і зручны для чытання, што значна палегчыць успрыманне інфармацыі.',
+          'Гэта адкрывае новыя магчымасці для даследчыкаў, робячы магчымым лёгкае супастаўленне тэксту з іншымі перакладамі Бібліі, што будзе спрыяць глыбейшаму разуменню гістарычнага і лінгвістычнага кантэксту. Больш за тое, любую памылку будзе лёгка выправіць дзякуючы адкрытаму доступу да кода на Гітхабе.',
+          'Калі ў вас ёсць магчымасць прафінансаваць якасны друк на прафесійным абсталяванні або дапамагчы распаўсюдзіць інфармацыю пра маю працу, я буду вам удзячны за любую падтрымку.',
+          'Дзякуй за ўвагу. Збаў вас Хрыстос.'
+        ],
+        footerPrefix: 'Крынічныя тэксты:',
+        footerSuffix: '• Ліцэнзія CC BY-SA 4.0',
+        books: {
+          '01-Matt.txt': 'Евангелле паводле Мацвея',
+          '02-Mark.txt': 'Евангелле паводле Марка',
+          '03-Luke.txt': 'Евангелле паводле Лукі',
+          '04-Jonh.txt': 'Евангелле паводле Іаана',
+          'ps.txt': 'Псалтыр',
+          '22-Wis.txt': 'Мудрасць Саламонава',
+          '24-Song.txt': 'Песня Песняў',
+          'Gos_Apoc.txt': 'Евангельскія чытанні / Апакаліпсіс'
+        },
+        fonts: {
+          fedorovsk: 'Шрыфт: Fedorovsk (Фёдараўскі)',
+          ponomar: 'Шрыфт: Ponomar (Сінадальны)',
+          vilnius: 'Шрыфт: Vilnius (Астрожскі)'
+        },
+        themes: {
+          sepia: '📜 Пергамент',
+          light: '☀️ Светлая',
+          dark: '🌙 Цёмная',
+          amber: '🕯️ Цёплы вечар',
+          nord: '❄️ Змрок',
+          forest: '🌿 Лясная'
+        }
+      },
+      ru: {
+        brand: 'Открытая Острожская Библия',
+        brandAria: 'В начало страницы',
+        navAria: 'Настройки чтения',
+        bookAria: 'Выберите книгу',
+        fontAria: 'Выберите шрифт',
+        themeAria: 'Выберите тему оформления',
+        langAria: 'Выберите язык интерфейса',
+        decTitle: 'Уменьшить шрифт',
+        decAria: 'Уменьшить размер шрифта',
+        incTitle: 'Увеличить шрифт',
+        incAria: 'Увеличить размер шрифта',
+        topTitle: 'В начало',
+        topAria: 'Прокрутить в начало страницы',
+        meta: 'Острожская Библия • Издание Ивана Фёдорова (1581)',
+        loading: 'Загрузка текста из репозитория...',
+        loadingShort: 'Загрузка текста...',
+        error: 'Не удалось загрузить файл <b>{file}</b>.<br>Проверьте подключение к интернету или наличие файла в репозитории.',
+        titleSuffix: 'Открытая Острожская Библия (1581)',
+        defaultDesc: 'Открытая Острожская Библия 1581 года онлайн на церковнославянском языке с аутентичными шрифтами.',
+        aboutTitle: 'О проекте «Открытая Острожская Библия»',
+        aboutParagraphs: [
+          'Острожская Библия — первое полное печатное издание Библии на церковнославянском языке, которое было напечатано первопечатником Иваном Фёдоровым в 1581 году.',
+          'Автор проекта, раб Божий Роман, занимается спасением и восстановлением древнеправославных книг, чтобы сохранить их для будущих поколений.',
+          'Более четырёх лет кропотливой работы было потрачено на перенабор, в результате которого было набрано свыше миллиона символов. Книги перенабраны в юникодном трансформационном восьмибитном формате (UTF-8, ISO 639-2 chu), что гарантирует отображение всех необходимых символов, в том числе отсутствующих в обычных шрифтах, обеспечивая точное воспроизведение текста оригинала.',
+          'Поскольку оригинальный текст был набран шрифтом, который для современности слишком труден для восприятия, теперь можно легко менять шрифт на более разборчивый и удобный для чтения, что значительно облегчит восприятие информации.',
+          'Это открывает новые возможности для исследователей, делая возможным лёгкое сопоставление текста с другими переводами Библии, что будет способствовать более глубокому пониманию исторического и лингвистического контекста. Более того, любую ошибку будет легко исправить благодаря открытому доступу к коду на Гитхабе.',
+          'Если у вас есть возможность профинансировать качественную печать на профессиональном оборудовании или помочь распространить информацию о моей работе, я буду вам благодарен за любую поддержку.',
+          'Благодарю за внимание. Спаси вас Христос.'
+        ],
+        footerPrefix: 'Исходные тексты:',
+        footerSuffix: '• Лицензия CC BY-SA 4.0',
+        books: {
+          '01-Matt.txt': 'Евангелие от Матфея',
+          '02-Mark.txt': 'Евангелие от Марка',
+          '03-Luke.txt': 'Евангелие от Луки',
+          '04-Jonh.txt': 'Евангелие от Иоанна',
+          'ps.txt': 'Псалтирь',
+          '22-Wis.txt': 'Премудрость Соломона',
+          '24-Song.txt': 'Песнь Песней',
+          'Gos_Apoc.txt': 'Евангельские чтения / Апокалипсис'
+        },
+        fonts: {
+          fedorovsk: 'Шрифт: Fedorovsk (Фёдоровский)',
+          ponomar: 'Шрифт: Ponomar (Синодальный)',
+          vilnius: 'Шрифт: Vilnius (Острожский)'
+        },
+        themes: {
+          sepia: '📜 Пергамент',
+          light: '☀️ Светлая',
+          dark: '🌙 Тёмная',
+          amber: '🕯️ Тёплый вечер',
+          nord: '❄️ Сумерки',
+          forest: '🌿 Лесная'
+        }
+      },
+      bg: {
+        brand: 'Отворена Острожка Библия',
+        brandAria: 'Към началото на страницата',
+        navAria: 'Настройки за четене',
+        bookAria: 'Изберете книга',
+        fontAria: 'Изберете шрифт',
+        themeAria: 'Изберете тема',
+        langAria: 'Изберете език на интерфейса',
+        decTitle: 'Намали шрифта',
+        decAria: 'Намали размера на шрифта',
+        incTitle: 'Увеличи шрифта',
+        incAria: 'Увеличи размера на шрифта',
+        topTitle: 'Към началото',
+        topAria: 'Превърти в началото на страницата',
+        meta: 'Острожка Библия • Издание на Иван Фьодоров (1581)',
+        loading: 'Зареждане на текста от хранилището...',
+        loadingShort: 'Зареждане на текста...',
+        error: 'Неуспешно зареждане на файл <b>{file}</b>.<br>Проверете интернет връзката или наличието на файла в хранилището.',
+        titleSuffix: 'Отворена Острожка Библия (1581)',
+        defaultDesc: 'Отворена Острожка Библия (1581) онлайн на църковнославянски език с автентични шрифтове.',
+        aboutTitle: 'За проекта „Отворена Острожка Библия“',
+        aboutParagraphs: [
+          'Острожката Библия е първото пълно печатно издание на Библията на църковнославянски език, отпечатано от първопечатаря Иван Фьодоров през 1581 година.',
+          'Авторът на проекта, раб Божий Роман, се занимава със спасяването и възстановяването на древни православни книги, за да ги съхрани за бъдещите поколения.',
+          'Над четири години упорит труд бяха посветени на повторното набиране, в резултат на което бяха въведени над един милион знака. Книгите са набрани в осембитов Unicode формат (UTF-8, ISO 639-2 chu), което гарантира изобразяването на всички необходими знаци, включително липсващите в обичайните шрифтове, осигурявайки точно възпроизвеждане на оригиналния текст.',
+          'Тъй като оригиналният текст е бил набран с шрифт, който днес е твърде труден за възприемане, сега можете лесно да смените шрифта с по-четлив и удобен за четене, което значително улеснява възприемането на текста.',
+          'Това открива нови възможности за изследователите, правейки лесно съпоставянето на текста с други преводи на Библията, което ще допринесе за по-дълбокото разбиране на историческия и лингвистичния контекст. Нещо повече, всяка грешка може лесно да бъде поправена благодарение на отворения достъп до кода в GitHub.',
+          'Ако имате възможност да финансирате качествен печат на професионално оборудване или да помогнете за разпространението на информация за моята работа, ще ви бъда благодарен за всяка подкрепа.',
+          'Благодаря за вниманието. Спаси ви Христос.'
+        ],
+        footerPrefix: 'Изходни текстове:',
+        footerSuffix: '• Лиценз CC BY-SA 4.0',
+        books: {
+          '01-Matt.txt': 'Евангелие от Матей',
+          '02-Mark.txt': 'Евангелие от Марк',
+          '03-Luke.txt': 'Евангелие от Лука',
+          '04-Jonh.txt': 'Евангелие от Йоан',
+          'ps.txt': 'Псалтир',
+          '22-Wis.txt': 'Премъдрост Соломонова',
+          '24-Song.txt': 'Песен на песните',
+          'Gos_Apoc.txt': 'Евангелски четения / Апокалипсис'
+        },
+        fonts: {
+          fedorovsk: 'Шрифт: Fedorovsk (Фьодоровски)',
+          ponomar: 'Шрифт: Ponomar (Синодален)',
+          vilnius: 'Шрифт: Vilnius (Острожки)'
+        },
+        themes: {
+          sepia: '📜 Пергамент',
+          light: '☀️ Светла',
+          dark: '🌙 Тъмна',
+          amber: '🕯️ Топла вечер',
+          nord: '❄️ Здрач',
+          forest: '🌿 Горска'
+        }
+      },
+      mk: {
+        brand: 'Отворена Острошка Библија',
+        brandAria: 'На почеток на страницата',
+        navAria: 'Поставки за читање',
+        bookAria: 'Изберете книга',
+        fontAria: 'Изберете фонт',
+        themeAria: 'Изберете тема',
+        langAria: 'Изберете јазик на интерфејсот',
+        decTitle: 'Намали фонт',
+        decAria: 'Намали големина на фонт',
+        incTitle: 'Зголеми фонт',
+        incAria: 'Зголеми големина на фонт',
+        topTitle: 'На почеток',
+        topAria: 'Скролај на почеток на страницата',
+        meta: 'Острошка Библија • Издание на Иван Фјодоров (1581)',
+        loading: 'Се вчитува текстот од складиштето...',
+        loadingShort: 'Се вчитува текстот...',
+        error: 'Не успеа вчитувањето на датотеката <b>{file}</b>.<br>Проверете ја интернет-врската или дали датотеката постои во складиштето.',
+        titleSuffix: 'Отворена Острошка Библија (1581)',
+        defaultDesc: 'Отворена Острошка Библија (1581) онлајн на црковнословенски јазик со автентични фонтови.',
+        aboutTitle: 'За проектот „Отворена Острошка Библија“',
+        aboutParagraphs: [
+          'Острошката Библија е првото целосно печатено издание на Библијата на црковнословенски јазик, кое било отпечатено од првопечатарот Иван Фјодоров во 1581 година.',
+          'Авторот на проектот, слугата Божји Роман, се занимава со спасување и обновување на старите православни книги, за да ги зачува за идните поколенија.',
+          'Над четири години макотрпна работа беа вложени во повторно прекуцување, при што беа внесени над милион знаци. Книгите се прекуцани во осумбитен Unicode формат (UTF-8, ISO 639-2 chu), што гарантира приказ на сите потребни знаци, вклучително и оние што ги нема во обичните фонтови, обезбедувајќи точно пренесување на оригиналниот текст.',
+          'Бидејќи оригиналниот текст бил набран со фонт кој денес е премногу тежок за восприемање, сега можете лесно да го промените фонтот во почитлив и поудобен за читање, што значително го олеснува читањето.',
+          'Ова отвора нови можности за истражувачите, овозможувајќи лесна споредба на текстот со други преводи на Библијата, што ќе придонесе за подлабоко разбирање на историскиот и лингвистичкиот контекст. Покрај тоа, секоја грешка може лесно да се поправи благодарение на отворениот пристап до кодот на GitHub.',
+          'Доколку имате можност да финансирате квалитетно печатење на професионална опрема или да помогнете во ширењето на информации за мојата работа, ќе ви бидам благодарен за секоја поддршка.',
+          'Ви благодарам за вниманието. Спаси ве Христос.'
+        ],
+        footerPrefix: 'Изворни текстови:',
+        footerSuffix: '• Лиценца CC BY-SA 4.0',
+        books: {
+          '01-Matt.txt': 'Евангелие според Матеј',
+          '02-Mark.txt': 'Евангелие според Марко',
+          '03-Luke.txt': 'Евангелие според Лука',
+          '04-Jonh.txt': 'Евангелие според Јован',
+          'ps.txt': 'Псалтир',
+          '22-Wis.txt': 'Мудрост Соломонова',
+          '24-Song.txt': 'Песна над песните',
+          'Gos_Apoc.txt': 'Евангелски четива / Апокалипса'
+        },
+        fonts: {
+          fedorovsk: 'Фонт: Fedorovsk (Фјодоровски)',
+          ponomar: 'Фонт: Ponomar (Синодален)',
+          vilnius: 'Фонт: Vilnius (Острошки)'
+        },
+        themes: {
+          sepia: '📜 Пергамент',
+          light: '☀️ Светла',
+          dark: '🌙 Темна',
+          amber: '🕯️ Топла вечер',
+          nord: '❄️ Самрак',
+          forest: '🌿 Шумска'
+        }
+      },
+      sr: {
+        brand: 'Отворена Острошка Библија',
+        brandAria: 'На почетак странице',
+        navAria: 'Подешавања читања',
+        bookAria: 'Изаберите књигу',
+        fontAria: 'Изаберите фонт',
+        themeAria: 'Изаберите тему',
+        langAria: 'Изаберите језик интерфејса',
+        decTitle: 'Смањи фонт',
+        decAria: 'Смањи величину фонта',
+        incTitle: 'Повећај фонт',
+        incAria: 'Повећај величину фонта',
+        topTitle: 'На почетак',
+        topAria: 'Помери на почетак странице',
+        meta: 'Острошка Библија • Издање Ивана Фјодорова (1581)',
+        loading: 'Учитавање текста из репозиторијума...',
+        loadingShort: 'Учитавање текста...',
+        error: 'Није успело учитавање датотеке <b>{file}</b>.<br>Проверите интернет везу или постојање датотеке у репозиторијуму.',
+        titleSuffix: 'Отворена Острошка Библија (1581)',
+        defaultDesc: 'Отворена Острошка Библија (1581) на мрежи на црквенословенском језику уз аутентичне фонтове.',
+        aboutTitle: 'О пројекту „Отворена Острошка Библија“',
+        aboutParagraphs: [
+          'Острошка Библија је прво потпуно штампано издање Библије на црквенословенском језику, које је штампао првоштампар Иван Фјодоров 1581. године.',
+          'Аутор пројекта, раб Божији Роман, бави се спасавањем и обнављањем древних православних књига како би их сачувао за будућа поколења.',
+          'Више од четири године мукотрпног рада уложено је у поновни препис, чиме је унето преко милион знакова. Књиге су прекуцане у осмобитном Unicode формату (UTF-8, ISO 639-2 chu), што гарантује приказ свих потребних знакова, укључујући и оне којих нема у уобичајеним фонтовима, обезбеђујући тачно преношење изворног текста.',
+          'Пошто је изворни текст био сложен фонтом који је за савременог читаоца превише тежак за праћење, сада се фонт може лако променити у читљивији и угоднији за читање, што значајно олакшава усвајање текста.',
+          'Ово отвара нове могућности за истраживаче, омогућавајући лако поређење текста са другим преводима Библије, што доприноси дубљем разумевању историјског и лингвистичког контекста. Штавише, свака грешка се лако може исправити захваљујући отвореном приступу коду на Гитхабу.',
+          'Ако имате могућност да финансирате квалитетну штампу на професионалној опреми или да помогнете у ширењу информација о мом раду, бићу вам захвалан на свакој подршци.',
+          'Хвала на пажњи. Спаси вас Христос.'
+        ],
+        footerPrefix: 'Изворни текстови:',
+        footerSuffix: '• Лиценца CC BY-SA 4.0',
+        books: {
+          '01-Matt.txt': 'Јеванђеље по Матеју',
+          '02-Mark.txt': 'Јеванђеље по Марку',
+          '03-Luke.txt': 'Јеванђеље по Луки',
+          '04-Jonh.txt': 'Јеванђеље по Јовану',
+          'ps.txt': 'Псалтир',
+          '22-Wis.txt': 'Премудрост Соломонова',
+          '24-Song.txt': 'Песма над песмама',
+          'Gos_Apoc.txt': 'Јеванђелска читања / Апокалипса'
+        },
+        fonts: {
+          fedorovsk: 'Фонт: Fedorovsk (Фјодоровски)',
+          ponomar: 'Фонт: Ponomar (Синодални)',
+          vilnius: 'Фонт: Vilnius (Острошки)'
+        },
+        themes: {
+          sepia: '📜 Пергамент',
+          light: '☀️ Светла',
+          dark: '🌙 Тамна',
+          amber: '🕯️ Топло вече',
+          nord: '❄️ Сумрак',
+          forest: '🌿 Шумска'
+        }
+      },
+      hr: {
+        brand: 'Otvorena Ostroška Biblija',
+        brandAria: 'Na vrh stranice',
+        navAria: 'Postavke čitanja',
+        bookAria: 'Odaberite knjigu',
+        fontAria: 'Odaberite font',
+        themeAria: 'Odaberite temu',
+        langAria: 'Odaberite jezik sučelja',
+        decTitle: 'Smanji font',
+        decAria: 'Smanji veličinu fonta',
+        incTitle: 'Povećaj font',
+        incAria: 'Povećaj veličinu fonta',
+        topTitle: 'Na vrh',
+        topAria: 'Pomakni na vrh stranice',
+        meta: 'Ostroška Biblija • Izdanje Ivana Fjodorova (1581.)',
+        loading: 'Učitavanje teksta iz repozitorija...',
+        loadingShort: 'Učitavanje teksta...',
+        error: 'Nije uspjelo učitavanje datoteke <b>{file}</b>.<br>Provjerite internetsku vezu ili postojanje datoteke u repozitoriju.',
+        titleSuffix: 'Otvorena Ostroška Biblija (1581.)',
+        defaultDesc: 'Otvorena Ostroška Biblija (1581.) online na crkvenoslavenskom jeziku uz autentične fontove.',
+        aboutTitle: 'O projektu „Otvorena Ostroška Biblija“',
+        aboutParagraphs: [
+          'Ostroška Biblija prvo je cjelovito tiskano izdanje Biblije na crkvenoslavenskom jeziku, koje je otisnuo prvotiskar Ivan Fjodorov 1581. godine.',
+          'Autor projekta, sluga Božji Roman, bavi se spašavanjem i obnavljanjem drevnih pravoslavnih knjiga kako bi ih sačuvao za buduće naraštaje.',
+          'Više od četiri godine mukotrpnog rada uloženo je u ponovno prepisivanje, čime je uneseno više od milijun znakova. Knjige su prepisane u osambitnom Unicode formatu (UTF-8, ISO 639-2 chu), što jamči prikaz svih potrebnih znakova, uključujući one kojih nema u uobičajenim fontovima, osiguravajući vjernu reprodukciju izvornog teksta.',
+          'Budući da je izvorni tekst bio složen pismom koje je suvremenom čitatelju preteško za čitanje, sada je moguće lako promijeniti font u čitljiviji i ugodniji, što znatno olakšava razumijevanje teksta.',
+          'To otvara nove mogućnosti za istraživače omogućujući jednostavnu usporedbu teksta s drugim prijevodima Biblije, što pridonosi dubljem razumijevanju povijesnog i jezikoslovnog konteksta. Štoviše, svaka se pogreška može lako ispraviti zahvaljujući otvorenom pristupu izvornom kodu na GitHubu.',
+          'Ako imate mogućnost financirati kvalitetan tisak na profesionalnoj opremi ili pomoći u širenju informacija o mojem radu, bit ću vam zahvalan na svakoj podršci.',
+          'Hvala na pozornosti. Spasio vas Krist.'
+        ],
+        footerPrefix: 'Izvorni tekstovi:',
+        footerSuffix: '• Licenca CC BY-SA 4.0',
+        books: {
+          '01-Matt.txt': 'Evanđelje po Mateju',
+          '02-Mark.txt': 'Evanđelje po Marku',
+          '03-Luke.txt': 'Evanđelje po Luki',
+          '04-Jonh.txt': 'Evanđelje po Ivanu',
+          'ps.txt': 'Psaltir',
+          '22-Wis.txt': 'Mudrost Salomonova',
+          '24-Song.txt': 'Pjesma nad pjesmama',
+          'Gos_Apoc.txt': 'Evanđeoska čitanja / Apokalipsa'
+        },
+        fonts: {
+          fedorovsk: 'Font: Fedorovsk (Fjodorovski)',
+          ponomar: 'Font: Ponomar (Sinodalni)',
+          vilnius: 'Font: Vilnius (Ostroški)'
+        },
+        themes: {
+          sepia: '📜 Pergament',
+          light: '☀️ Svijetla',
+          dark: '🌙 Tamna',
+          amber: '🕯️ Topla večer',
+          nord: '❄️ Sumrak',
+          forest: '🌿 Šumska'
+        }
+      },
+      cs: {
+        brand: 'Otevřená Ostrožská bible',
+        brandAria: 'Zpět na začátek stránky',
+        navAria: 'Nastavení čtení',
+        bookAria: 'Vyberte knihu',
+        fontAria: 'Vyberte písmo',
+        themeAria: 'Vyberte barevné téma',
+        langAria: 'Vyberte jazyk rozhraní',
+        decTitle: 'Zmenšit písmo',
+        decAria: 'Zmenšit velikost písma',
+        incTitle: 'Zvětšit písmo',
+        incAria: 'Zvětšit velikost písma',
+        topTitle: 'Nahoru',
+        topAria: 'Přejít na začátek stránky',
+        meta: 'Ostrožská bible • Vydání Ivana Fjodorova (1581)',
+        loading: 'Načítání textu z repozitáře...',
+        loadingShort: 'Načítání textu...',
+        error: 'Nepodařilo se načíst soubor <b>{file}</b>.<br>Zkontrolujte připojení k internetu nebo existenci souboru v repozitáři.',
+        titleSuffix: 'Otevřená Ostrožská bible (1581)',
+        defaultDesc: 'Otevřená Ostrožská bible (1581) online v církevní slovanštině s autentickými fonty.',
+        aboutTitle: 'O projektu „Otevřená Ostrožská bible“',
+        aboutParagraphs: [
+          'Ostrožská bible je první úplné tištěné vydání Bible v církevní slovanštině, které vytiskl prvotiskař Ivan Fjodorov v roce 1581.',
+          'Autor projektu, služebník Boží Roman, se věnuje záchraně a obnově starých pravoslavných knih, aby je uchoval pro budoucí generace.',
+          'Více než čtyři roky usilovné práce byly věnovány novému přepisu, jehož výsledkem je přes milion zapsaných znaků. Knihy jsou přepsány v osmibitovém formátu Unicode (UTF-8, ISO 639-2 chu), což zaručuje zobrazení všech potřebných znaků, včetně těch, které v běžných písmech chybějí, a zajišťuje věrnou reprodukci původního textu.',
+          'Protože byl původní text vysázen písmem, které je pro dnešního čtenáře příliš obtížné, lze nyní snadno přepnout na čitelnější a pohodlnější písmo, což výrazně usnadňuje vnímání textu.',
+          'To otevírá nové možnosti pro badatele, neboť umožňuje snadné srovnání textu s jinými překlady Bible a přispívá k hlubšímu pochopení historického a jazykového kontextu. Každou chybu lze navíc snadno opravit díky otevřenému přístupu ke zdrojovému kódu na GitHubu.',
+          'Pokud máte možnost podpořit kvalitní tisk na profesionálním zařízení nebo pomoci rozšířit povědomí o mé práci, budu vám vděčný za jakoukoli podporu.',
+          'Děkuji za pozornost. Spas vás Kristus.'
+        ],
+        footerPrefix: 'Zdrojové texty:',
+        footerSuffix: '• Licence CC BY-SA 4.0',
+        books: {
+          '01-Matt.txt': 'Evangelium podle Matouše',
+          '02-Mark.txt': 'Evangelium podle Marka',
+          '03-Luke.txt': 'Evangelium podle Lukáše',
+          '04-Jonh.txt': 'Evangelium podle Jana',
+          'ps.txt': 'Žaltář',
+          '22-Wis.txt': 'Moudrost Šalamounova',
+          '24-Song.txt': 'Píseň písní',
+          'Gos_Apoc.txt': 'Evangelní čtení / Apokalypsa'
+        },
+        fonts: {
+          fedorovsk: 'Písmo: Fedorovsk (Fjodorovské)',
+          ponomar: 'Písmo: Ponomar (Synodální)',
+          vilnius: 'Písmo: Vilnius (Ostrožské)'
+        },
+        themes: {
+          sepia: '📜 Pergamen',
+          light: '☀️ Světlé',
+          dark: '🌙 Tmavé',
+          amber: '🕯️ Teplý večer',
+          nord: '❄️ Soumrak',
+          forest: '🌿 Lesní'
+        }
+      },
+      sk: {
+        brand: 'Otvorená Ostrožská biblia',
+        brandAria: 'Späť na začiatok stránky',
+        navAria: 'Nastavenia čítania',
+        bookAria: 'Vyberte knihu',
+        fontAria: 'Vyberte písmo',
+        themeAria: 'Vyberte farebnú tému',
+        langAria: 'Vyberte jazyk rozhrania',
+        decTitle: 'Zmenšiť písmo',
+        decAria: 'Zmenšiť veľkosť písma',
+        incTitle: 'Zväčšiť písmo',
+        incAria: 'Zväčšiť veľkosť písma',
+        topTitle: 'Hore',
+        topAria: 'Prejsť na začiatok stránky',
+        meta: 'Ostrožská biblia • Vydanie Ivana Fiodorova (1581)',
+        loading: 'Načítavanie textu z repozitára...',
+        loadingShort: 'Načítavanie textu...',
+        error: 'Nepodarilo sa načítať súbor <b>{file}</b>.<br>Skontrolujte internetové pripojenie alebo existenciu súboru v repozitári.',
+        titleSuffix: 'Otvorená Ostrožská biblia (1581)',
+        defaultDesc: 'Otvorená Ostrožská biblia (1581) online v cirkevnej slovančine s autentickými písmami.',
+        aboutTitle: 'O projekte „Otvorená Ostrožská biblia“',
+        aboutParagraphs: [
+          'Ostrožská biblia je prvé úplné tlačené vydanie Biblie v cirkevnej slovančine, ktoré vytlačil prvotlačiar Ivan Fiodorov v roku 1581.',
+          'Autor projektu, služobník Boží Roman, sa venuje záchrane a obnove starých pravoslávnych kníh, aby ich zachoval pre budúce generácie.',
+          'Viac ako štyri roky namáhavej práce boli venované novému prepisu, ktorého výsledkom je vyše milióna zadaných znakov. Knihy sú prepísané v osembitovom formáte Unicode (UTF-8, ISO 639-2 chu), čo zaručuje zobrazenie všetkých potrebných znakov vrátane tých, ktoré v bežných písmach chýbajú, a zabezpečuje vernú reprodukciu pôvodného textu.',
+          'Keďže pôvodný text bol vysádzaný písmom, ktoré je pre dnešného čitateľa príliš náročné na vnímanie, teraz možno písmo ľahko zmeniť na čitateľnejšie a pohodlnejšie na čítanie, čo výrazne uľahčuje prijímanie textu.',
+          'To otvára nové možnosti pre bádateľov, pretože umožňuje jednoduché porovnanie textu s inými prekladmi Biblie a prispieva k hlbšiemu pochopeniu historického a jazykového kontextu. Navyše každú chybu možno ľahko opraviť vďaka otvorenému prístupu k zdrojovému kódu na GitHube.',
+          'Ak máte možnosť financovať kvalitnú tlač na profesionálnom zariadení alebo pomôcť rozšíriť informácie o mojej práci, budem vám vďačný za akúkoľvek podporu.',
+          'Ďakujem za pozornosť. Spas vás Kristus.'
+        ],
+        footerPrefix: 'Zdrojové texty:',
+        footerSuffix: '• Licencia CC BY-SA 4.0',
+        books: {
+          '01-Matt.txt': 'Evanjelium podľa Matúša',
+          '02-Mark.txt': 'Evanjelium podľa Marka',
+          '03-Luke.txt': 'Evanjelium podľa Lukáša',
+          '04-Jonh.txt': 'Evanjelium podľa Jána',
+          'ps.txt': 'Žaltár',
+          '22-Wis.txt': 'Múdrosť Šalamúnova',
+          '24-Song.txt': 'Veľpieseň',
+          'Gos_Apoc.txt': 'Evanjeliové čítania / Apokalypsa'
+        },
+        fonts: {
+          fedorovsk: 'Písmo: Fedorovsk (Fiodorovské)',
+          ponomar: 'Písmo: Ponomar (Synodálne)',
+          vilnius: 'Písmo: Vilnius (Ostrožské)'
+        },
+        themes: {
+          sepia: '📜 Pergamen',
+          light: '☀️ Svetlá',
+          dark: '🌙 Tmavá',
+          amber: '🕯️ Teplý večer',
+          nord: '❄️ Súmrak',
+          forest: '🌿 Lesná'
+        }
+      }
+    };
+
+    const BOOK_FILES = [
+      '01-Matt.txt',
+      '02-Mark.txt',
+      '03-Luke.txt',
+      '04-Jonh.txt',
+      'ps.txt',
+      '22-Wis.txt',
+      '24-Song.txt',
+      'Gos_Apoc.txt'
+    ];
+
+    const FONT_OPTIONS = [
+      { key: 'fedorovsk', css: "'Fedorovsk', 'Ponomar', 'Vilnius', 'Monomakh', serif" },
+      { key: 'ponomar', css: "'Ponomar', 'Fedorovsk', 'Vilnius', serif" },
+      { key: 'vilnius', css: "'Vilnius', 'Fedorovsk', 'Ponomar', 'Monomakh', serif" }
+    ];
+
+    const THEME_KEYS = ['sepia', 'light', 'dark', 'amber', 'nord', 'forest'];
+
+    const langSelect = document.getElementById('langSelect');
+    const bookSelect = document.getElementById('bookSelect');
+    const fontSelect = document.getElementById('fontSelect');
+    const themeSelect = document.getElementById('themeSelect');
+    const bookMeta = document.getElementById('bookMeta');
+    const bookHeading = document.getElementById('bookHeading');
+    const readerContent = document.getElementById('readerContent');
+    const fontDec = document.getElementById('fontDec');
+    const fontInc = document.getElementById('fontInc');
+    const topHeader = document.getElementById('topHeader');
+    const progressBar = document.getElementById('progressBar');
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    const brandLink = document.getElementById('brandLink');
+    const brandText = document.getElementById('brandText');
+    const controlsNav = document.getElementById('controlsNav');
+    const aboutTitle = document.getElementById('aboutTitle');
+    const aboutBody = document.getElementById('aboutBody');
+    const footerText = document.getElementById('footerText');
+    const pageTitle = document.getElementById('pageTitle');
+    const metaDescription = document.getElementById('metaDescription');
+
+    let currentLang = localStorage.getItem('ob_lang') || 'uk';
+    if (!I18N[currentLang]) currentLang = 'uk';
+
+    let currentTheme = localStorage.getItem('ob_theme') || 'sepia';
+    if (!THEME_KEYS.includes(currentTheme)) currentTheme = 'sepia';
+
+    let currentFontSize = parseInt(localStorage.getItem('ob_fontSize'), 10) || 22;
+
+    function t() {
+      return I18N[currentLang] || I18N.uk;
+    }
+
+    function applyTheme(themeKey) {
+      currentTheme = THEME_KEYS.includes(themeKey) ? themeKey : 'sepia';
+      if (currentTheme === 'sepia') {
+        document.documentElement.removeAttribute('data-theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', currentTheme);
+      }
+      themeSelect.value = currentTheme;
+      localStorage.setItem('ob_theme', currentTheme);
+    }
+
+    function applyFontSize(size) {
+      currentFontSize = Math.min(38, Math.max(15, size));
+      document.documentElement.style.setProperty('--font-size', currentFontSize + 'px');
+      localStorage.setItem('ob_fontSize', currentFontSize);
+    }
+
+    function applyFontFamily(fontCss) {
+      document.documentElement.style.setProperty('--active-font', fontCss);
+      localStorage.setItem('ob_fontFamily', fontCss);
+    }
+
+    function updateURLHash(filename) {
+      const slug = filename.replace('.txt', '');
+      if (history.replaceState) {
+        history.replaceState(null, '', '#' + slug);
+      }
+    }
+
+    function rebuildLocalizedSelects() {
+      const dict = t();
+      const prevBook = bookSelect.value || '01-Matt.txt';
+      const prevFont = fontSelect.value || FONT_OPTIONS[0].css;
+
+      bookSelect.innerHTML = '';
+      for (const file of BOOK_FILES) {
+        const opt = document.createElement('option');
+        opt.value = file;
+        opt.textContent = dict.books[file] || file;
+        bookSelect.appendChild(opt);
+      }
+      bookSelect.value = BOOK_FILES.includes(prevBook) ? prevBook : BOOK_FILES[0];
+
+      fontSelect.innerHTML = '';
+      for (const f of FONT_OPTIONS) {
+        const opt = document.createElement('option');
+        opt.value = f.css;
+        opt.textContent = dict.fonts[f.key] || f.key;
+        fontSelect.appendChild(opt);
+      }
+      if ([...fontSelect.options].some(o => o.value === prevFont)) {
+        fontSelect.value = prevFont;
+      }
+
+      themeSelect.innerHTML = '';
+      for (const key of THEME_KEYS) {
+        const opt = document.createElement('option');
+        opt.value = key;
+        opt.textContent = dict.themes[key] || key;
+        themeSelect.appendChild(opt);
+      }
+      themeSelect.value = currentTheme;
+    }
+
+    function applyLocalization(lang) {
+      currentLang = I18N[lang] ? lang : 'uk';
+      document.documentElement.lang = currentLang;
+      langSelect.value = currentLang;
+      localStorage.setItem('ob_lang', currentLang);
+
+      const dict = t();
+      brandText.textContent = dict.brand;
+      brandLink.setAttribute('aria-label', dict.brandAria);
+      controlsNav.setAttribute('aria-label', dict.navAria);
+      bookSelect.setAttribute('aria-label', dict.bookAria);
+      fontSelect.setAttribute('aria-label', dict.fontAria);
+      themeSelect.setAttribute('aria-label', dict.themeAria);
+      langSelect.setAttribute('aria-label', dict.langAria);
+
+      fontDec.title = dict.decTitle;
+      fontDec.setAttribute('aria-label', dict.decAria);
+      fontInc.title = dict.incTitle;
+      fontInc.setAttribute('aria-label', dict.incAria);
+      scrollTopBtn.title = dict.topTitle;
+      scrollTopBtn.setAttribute('aria-label', dict.topAria);
+
+      bookMeta.textContent = dict.meta;
+      aboutTitle.textContent = dict.aboutTitle;
+
+      aboutBody.innerHTML = '';
+      dict.aboutParagraphs.forEach((paragraph, index) => {
+        const p = document.createElement('p');
+        p.textContent = paragraph;
+        if (index === dict.aboutParagraphs.length - 1) {
+          p.className = 'blessing';
+        }
+        aboutBody.appendChild(p);
+      });
+
+      metaDescription.setAttribute('content', dict.defaultDesc);
+      footerText.innerHTML = `${dict.footerPrefix} <a href="https://github.com/slovjinika/OpenOstrogBible" target="_blank" rel="noopener">GitHub / slovjinika / OpenOstrogBible</a> ${dict.footerSuffix}`;
+
+      rebuildLocalizedSelects();
+
+      const activeBookName = bookSelect.options[bookSelect.selectedIndex]?.text || '';
+      bookHeading.textContent = activeBookName;
+      pageTitle.textContent = activeBookName ? `${activeBookName} — ${dict.titleSuffix}` : dict.titleSuffix;
+
+      const statusEl = readerContent.querySelector('.status:not(.error)');
+      if (statusEl) {
+        statusEl.textContent = dict.loading;
+      }
+    }
+
+    async function loadBook(filename) {
+      const dict = t();
+      const selectedOption = bookSelect.options[bookSelect.selectedIndex];
+      const bookTitle = selectedOption ? selectedOption.text : filename;
+
+      bookHeading.textContent = bookTitle;
+      pageTitle.textContent = `${bookTitle} — ${dict.titleSuffix}`;
+      readerContent.innerHTML = `<div class="status">${dict.loadingShort}</div>`;
+
+      localStorage.setItem('ob_lastBook', filename);
+      updateURLHash(filename);
+
+      try {
+        const response = await fetch(REPO_RAW_BASE + filename);
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        const text = await response.text();
+        readerContent.textContent = text;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        updateScrollUI();
+      } catch (err) {
+        const msg = dict.error.replace('{file}', filename);
+        readerContent.innerHTML = `<div class="status error">${msg}</div>`;
+        console.error(err);
+      }
+    }
+
+    let lastScrollY = window.scrollY;
+    function updateScrollUI() {
+      const currentScrollY = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(100, Math.max(0, (currentScrollY / docHeight) * 100)) : 0;
+      progressBar.style.width = progress + '%';
+
+      if (currentScrollY > 400) {
+        scrollTopBtn.classList.add('visible');
+      } else {
+        scrollTopBtn.classList.remove('visible');
+      }
+
+      if (window.innerWidth <= 768) {
+        if (currentScrollY > lastScrollY && currentScrollY > 140) {
+          topHeader.classList.add('nav-hidden');
+        } else {
+          topHeader.classList.remove('nav-hidden');
+        }
+      } else {
+        topHeader.classList.remove('nav-hidden');
+      }
+
+      lastScrollY = currentScrollY;
+    }
+
+    window.addEventListener('scroll', updateScrollUI, { passive: true });
+
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    langSelect.addEventListener('change', (e) => applyLocalization(e.target.value));
+    bookSelect.addEventListener('change', (e) => loadBook(e.target.value));
+    fontSelect.addEventListener('change', (e) => applyFontFamily(e.target.value));
+    themeSelect.addEventListener('change', (e) => applyTheme(e.target.value));
+    fontDec.addEventListener('click', () => applyFontSize(currentFontSize - 2));
+    fontInc.addEventListener('click', () => applyFontSize(currentFontSize + 2));
+
+    (function init() {
+      applyLocalization(currentLang);
+      applyTheme(currentTheme);
+      applyFontSize(currentFontSize);
+
+      const savedFont = localStorage.getItem('ob_fontFamily');
+      if (savedFont && [...fontSelect.options].some(opt => opt.value === savedFont)) {
+        fontSelect.value = savedFont;
+        applyFontFamily(savedFont);
+      } else {
+        applyFontFamily(fontSelect.value);
+      }
+
+      const hashBook = window.location.hash.replace('#', '');
+      const hashFilename = hashBook ? `${hashBook}.txt` : null;
+      const savedBook = localStorage.getItem('ob_lastBook');
+
+      if (hashFilename && [...bookSelect.options].some(opt => opt.value === hashFilename)) {
+        bookSelect.value = hashFilename;
+      } else if (savedBook && [...bookSelect.options].some(opt => opt.value === savedBook)) {
+        bookSelect.value = savedBook;
+      }
+
+      loadBook(bookSelect.value);
+    })();
+  </script>
+</body>
+</html>
