@@ -3,7 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#8b261d">
+  <meta name="theme-color" id="themeColorMeta" content="#f9f9f9">
+  <script>
+    /* Тема застосовується до першого малювання. Типова — iOS. */
+    try {
+      var t = localStorage.getItem('ob_theme');
+      if (t === 'sepia' && !localStorage.getItem('ob_theme_chosen')) t = null;
+      t = t || 'ios';
+      if (t !== 'sepia') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'ios');
+    }
+  </script>
 
   <!-- SEO-метатеги -->
   <title id="pageTitle">Відкрита Острозька Біблія (1581) — Читати онлайн церковнослов'янською мовою</title>
@@ -111,6 +122,77 @@
       --border-color: #dfd7c8;
       --active-font: 'Fedorovsk', 'Ponomar', 'Vilnius', 'Monomakh', serif;
       --font-size: clamp(19px, 2.5vw, 23px);
+
+      /* Оформлення елементів інтерфейсу (теми можуть перевизначати) */
+      --chrome-color: var(--surface-color);
+      --header-bg: var(--surface-color);
+      --header-filter: none;
+      --header-border: var(--border-color);
+      --header-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      --control-bg: var(--bg-color);
+      --control-hover-bg: var(--control-bg);
+      --control-border: var(--border-color);
+      --control-hover-border: var(--accent-color);
+      --control-radius: 8px;
+      --btn-color: var(--text-color);
+      --link-btn-bg: var(--control-bg);
+      --card-radius: 12px;
+      --card-border: var(--border-color);
+      --card-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+      --title-color: var(--accent-color);
+      color-scheme: light;
+    }
+
+    /* Пергамент — тема на :root, колір рядка стану лишається фірмовим */
+    :root:not([data-theme]) {
+      --chrome-color: #8b261d;
+    }
+
+    /* iOS — світла за замовчуванням, сама стає темною за системною темою */
+    [data-theme="ios"] {
+      --bg-color: #f2f2f7;
+      --surface-color: #ffffff;
+      --text-color: #1c1c1e;
+      --muted-color: #6c6c70;
+      --accent-color: #007aff;
+      --accent-hover: #0062cc;
+      --border-color: #d1d1d6;
+      --chrome-color: #f9f9f9;
+      --header-bg: rgba(249, 249, 249, 0.82);
+      --header-filter: saturate(180%) blur(20px);
+      --header-border: rgba(60, 60, 67, 0.22);
+      --header-shadow: none;
+      --control-bg: rgba(118, 118, 128, 0.12);
+      --control-hover-bg: rgba(118, 118, 128, 0.2);
+      --control-border: transparent;
+      --control-hover-border: transparent;
+      --control-radius: 10px;
+      --btn-color: var(--accent-color);
+      --link-btn-bg: rgba(0, 122, 255, 0.12);
+      --card-radius: 14px;
+      --card-border: transparent;
+      --card-shadow: none;
+      --title-color: var(--text-color);
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      [data-theme="ios"] {
+        --bg-color: #000000;
+        --surface-color: #1c1c1e;
+        --text-color: #f2f2f7;
+        --muted-color: #98989f;
+        --accent-color: #0a84ff;
+        --accent-hover: #409cff;
+        --border-color: #38383a;
+        --chrome-color: #1c1c1e;
+        --header-bg: rgba(28, 28, 30, 0.82);
+        --header-border: rgba(84, 84, 88, 0.55);
+        --control-bg: rgba(118, 118, 128, 0.24);
+        --control-hover-bg: rgba(118, 118, 128, 0.36);
+        --link-btn-bg: rgba(10, 132, 255, 0.2);
+        color-scheme: dark;
+      }
     }
 
     [data-theme="light"] {
@@ -131,6 +213,7 @@
       --accent-color: #e05a54;
       --accent-hover: #f0716b;
       --border-color: #2e2e33;
+      color-scheme: dark;
     }
 
     [data-theme="amber"] {
@@ -141,6 +224,7 @@
       --accent-color: #e09145;
       --accent-hover: #efa358;
       --border-color: #3a2d20;
+      color-scheme: dark;
     }
 
     [data-theme="nord"] {
@@ -151,6 +235,7 @@
       --accent-color: #88c0d0;
       --accent-hover: #a3d2e0;
       --border-color: #394357;
+      color-scheme: dark;
     }
 
     [data-theme="forest"] {
@@ -181,6 +266,7 @@
       line-height: 1.5;
       transition: background-color 0.2s ease, color 0.2s ease;
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
     }
@@ -200,10 +286,12 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background-color: var(--surface-color);
-      border-bottom: 1px solid var(--border-color);
-      padding: 10px max(16px, env(safe-area-inset-left)) 10px max(16px, env(safe-area-inset-right));
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      background-color: var(--header-bg);
+      -webkit-backdrop-filter: var(--header-filter);
+      backdrop-filter: var(--header-filter);
+      border-bottom: 1px solid var(--header-border);
+      padding: max(10px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left));
+      box-shadow: var(--header-shadow);
       transition: transform 0.25s ease, background-color 0.2s ease;
     }
 
@@ -216,7 +304,7 @@
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 10px 12px;
       align-items: center;
       justify-content: space-between;
     }
@@ -230,26 +318,43 @@
       gap: 8px;
       text-decoration: none;
       white-space: nowrap;
+      min-width: 0;
+      order: 1;
+    }
+
+    .brand > span {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .controls {
       display: flex;
+      flex: 1 0 100%;
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
+      justify-content: flex-end;
+      order: 3;
     }
 
-    select, button {
-      background-color: var(--bg-color);
+    select, button, .btn-link {
+      font-family: inherit;
+      background-color: var(--control-bg);
       color: var(--text-color);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
+      border: 1px solid var(--control-border);
+      border-radius: var(--control-radius);
       min-height: 40px;
       padding: 6px 12px;
       font-size: 0.9rem;
       cursor: pointer;
       outline: none;
-      transition: border-color 0.15s, background-color 0.15s;
+      transition: border-color 0.15s, background-color 0.15s, opacity 0.15s;
+      touch-action: manipulation;
+    }
+
+    button {
+      color: var(--btn-color);
     }
 
     select {
@@ -257,7 +362,13 @@
     }
 
     select:focus, button:focus, button:hover, select:hover {
-      border-color: var(--accent-color);
+      border-color: var(--control-hover-border);
+    }
+
+    @media (hover: hover) {
+      select:hover, button:hover {
+        background-color: var(--control-hover-bg);
+      }
     }
 
     .btn-group {
@@ -274,20 +385,100 @@
       justify-content: center;
     }
 
+    /* Кнопка налаштувань — видима лише на вузьких екранах */
+    .menu-toggle {
+      display: none;
+      min-width: 44px;
+      padding: 6px 10px;
+      font-size: 1.15rem;
+      line-height: 1;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .menu-toggle[aria-expanded="true"] {
+      background-color: var(--accent-color);
+      border-color: var(--accent-color);
+      color: #ffffff;
+    }
+
+    /* Посилання на конвертери */
+    .tool-links {
+      display: flex;
+      flex: 1 1 0;
+      min-width: 0;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      order: 2;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      background-color: var(--link-btn-bg);
+      color: var(--accent-color);
+      font-weight: 600;
+      line-height: 1.25;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .btn-link::after {
+      content: "↗";
+      content: "↗" / "";
+      font-size: 0.85em;
+      opacity: 0.7;
+    }
+
+    .btn-link:hover,
+    .btn-link:focus-visible {
+      border-color: var(--control-hover-border);
+    }
+
+    /* iOS: системні контроли, «розумні» натискання, видимий фокус */
+    [data-theme="ios"] select {
+      -webkit-appearance: none;
+      appearance: none;
+      padding-right: 32px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='16' viewBox='0 0 12 16'%3E%3Cpath d='M2.5 6 6 2.5 9.5 6M2.5 10 6 13.5 9.5 10' fill='none' stroke='%238e8e93' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 12px 16px;
+    }
+
+    [data-theme="ios"] select:focus-visible,
+    [data-theme="ios"] button:focus-visible,
+    [data-theme="ios"] .btn-link:focus-visible {
+      outline: 2px solid var(--accent-color);
+      outline-offset: 2px;
+    }
+
+    [data-theme="ios"] button:active,
+    [data-theme="ios"] .btn-link:active {
+      opacity: 0.55;
+    }
+
     main {
       flex: 1;
       width: 100%;
       max-width: 820px;
       margin: 24px auto 48px;
-      padding: 0 16px;
+      padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
     }
 
     .book-card {
       background-color: var(--surface-color);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      border-radius: var(--card-radius);
       padding: clamp(22px, 5vw, 48px) clamp(18px, 6vw, 56px);
-      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+      box-shadow: var(--card-shadow);
     }
 
     .book-meta {
@@ -301,7 +492,7 @@
 
     .book-title {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      color: var(--accent-color);
+      color: var(--title-color);
       font-size: clamp(1.35rem, 3vw, 1.85rem);
       line-height: 1.35;
       text-align: center;
@@ -337,8 +528,8 @@
       margin-top: 24px;
       padding: 24px 28px;
       background-color: var(--surface-color);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      border-radius: var(--card-radius);
       font-size: 0.95rem;
       line-height: 1.65;
       color: var(--muted-color);
@@ -391,6 +582,10 @@
       pointer-events: auto;
     }
 
+    .scroll-top:focus {
+      background-color: var(--accent-color);
+    }
+
     .scroll-top:hover {
       background-color: var(--accent-hover);
       transform: translateY(-2px);
@@ -400,7 +595,7 @@
       text-align: center;
       font-size: 0.85rem;
       color: var(--muted-color);
-      padding: 16px 16px max(28px, env(safe-area-inset-bottom));
+      padding: 16px max(16px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
     }
 
     footer a {
@@ -412,29 +607,80 @@
       text-decoration: underline;
     }
 
-    @media (max-width: 768px) {
+    /* Сенсорні екрани: цілі натискання ≥ 44px, шрифт ≥ 16px (інакше iOS Safari масштабує сторінку при виборі) */
+    @media (max-width: 768px), (pointer: coarse) {
+      select {
+        font-size: 16px;
+      }
+    }
+
+    @media (pointer: coarse) {
+      select, button, .btn-link {
+        min-height: 44px;
+      }
+    }
+
+    /* Компактна шапка (телефони, планшети, невеликі ноутбуки):
+       у згорнутому стані — назва, вибір книги і кнопка налаштувань */
+    @media (max-width: 1100px) {
+      header {
+        padding-bottom: 8px;
+      }
+
       .toolbar {
-        flex-direction: column;
-        align-items: stretch;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
         gap: 8px;
+      }
+
+      .brand,
+      .controls,
+      .tool-links {
+        order: 0;
       }
 
       .brand {
-        justify-content: space-between;
+        font-size: 1rem;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
       }
 
       .controls {
+        grid-column: 1 / -1;
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 8px;
+        justify-content: stretch;
       }
 
-      #bookSelect,
-      #fontSelect {
+      .controls select {
+        width: 100%;
+      }
+
+      #bookSelect {
+        order: 1;
         grid-column: 1 / -1;
       }
 
+      #fontSelect {
+        order: 2;
+        grid-column: 1 / -1;
+      }
+
+      #langSelect {
+        order: 3;
+      }
+
+      #themeSelect {
+        order: 4;
+      }
+
       .btn-group {
+        order: 5;
+        grid-column: 1 / -1;
         width: 100%;
       }
 
@@ -442,19 +688,135 @@
         flex: 1;
       }
 
+      .tool-links {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      header:not(.menu-open) .extra {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
       main {
         margin: 16px auto 36px;
-        padding: 0 10px;
+        padding: 0 max(10px, env(safe-area-inset-right)) 0 max(10px, env(safe-area-inset-left));
       }
 
       .book-card {
-        border-radius: 10px;
+        border-radius: calc(var(--card-radius) - 2px);
+      }
+
+      .project-info {
+        padding: 18px 16px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .tool-links {
+        grid-template-columns: 1fr;
       }
     }
 
     @media (max-width: 380px) {
       .controls {
         grid-template-columns: 1fr;
+      }
+    }
+
+    /* Телефон у горизонтальному положенні: шапка не займає третину екрана */
+    @media (max-height: 500px) and (orientation: landscape) {
+      header {
+        position: static;
+      }
+
+      header.nav-hidden {
+        transform: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Друк: лише назва книги, текст і джерело */
+    @media print {
+      @page {
+        margin: 18mm 16mm;
+      }
+
+      html, body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+
+      *, *::before, *::after {
+        transition: none !important;
+      }
+
+      body {
+        display: block;
+        min-height: 0;
+      }
+
+      .progress-bar,
+      header,
+      .scroll-top,
+      .project-info {
+        display: none !important;
+      }
+
+      main {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .book-card {
+        background: none;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 0;
+      }
+
+      .book-meta {
+        color: #444444;
+      }
+
+      .book-title {
+        color: #000000;
+        font-size: 18pt;
+        margin-bottom: 14pt;
+        padding-bottom: 8pt;
+        border-bottom: 1px solid #888888;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      .text-content {
+        color: #000000;
+        font-size: calc(var(--font-size) * 0.75);
+        line-height: 1.6;
+        orphans: 3;
+        widows: 3;
+      }
+
+      footer {
+        color: #444444;
+        font-size: 9pt;
+        padding: 12pt 0 0;
+        margin-top: 14pt;
+        border-top: 1px solid #bbbbbb;
+      }
+
+      footer a {
+        color: #000000;
+        text-decoration: none;
       }
     }
   </style>
@@ -469,8 +831,10 @@
         <span>☦ <span id="brandText">Відкрита Острозька Біблія</span></span>
       </a>
 
+      <button id="menuToggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="controlsNav">&#9881;&#xFE0E;</button>
+
       <nav class="controls" id="controlsNav">
-        <select id="langSelect" aria-label="Language / Мова">
+        <select id="langSelect" class="extra" aria-label="Language / Мова">
           <option value="uk">Українська</option>
           <option value="en">English</option>
           <option value="be">Беларуская</option>
@@ -484,15 +848,21 @@
         </select>
 
         <select id="bookSelect"></select>
-        <select id="fontSelect"></select>
+        <select id="fontSelect" class="extra"></select>
 
-        <div class="btn-group">
-          <button id="fontDec" class="btn-icon">A−</button>
-          <button id="fontInc" class="btn-icon">A+</button>
+        <div class="btn-group extra">
+          <button id="fontDec" class="btn-icon" type="button">A−</button>
+          <button id="fontInc" class="btn-icon" type="button">A+</button>
+          <button id="printBtn" class="btn-icon" type="button">🖨</button>
         </div>
 
-        <select id="themeSelect"></select>
+        <select id="themeSelect" class="extra"></select>
       </nav>
+
+      <div class="tool-links extra">
+        <a class="btn-link" id="linkCyr" href="https://slovjinika.github.io/dec2cyrs/" target="_blank" rel="noopener"></a>
+        <a class="btn-link" id="linkGlag" href="https://slovjinika.github.io/dec2glag/" target="_blank" rel="noopener"></a>
+      </div>
     </div>
   </header>
 
@@ -533,6 +903,10 @@
         incAria: 'Збільшити розмір шрифту',
         topTitle: 'На початок',
         topAria: 'Прокрутити на початок сторінки',
+        printTitle: 'Друкувати текст',
+        printAria: 'Надрукувати поточну книгу',
+        linkCyr: 'Конвертер кириличних цифр',
+        linkGlag: 'Конвертер глаголичних цифр',
         meta: 'Острозька Біблія • Видання Івана Федорова (1581)',
         loading: 'Завантаження тексту з репозиторію...',
         loadingShort: 'Завантаження тексту...',
@@ -567,6 +941,7 @@
           vilnius: 'Шрифт: Vilnius (Острозький)'
         },
         themes: {
+          ios: '📱 iOS',
           sepia: '📜 Пергамент',
           light: '☀️ Світла',
           dark: '🌙 Темна',
@@ -589,6 +964,10 @@
         incAria: 'Increase font size',
         topTitle: 'Back to top',
         topAria: 'Scroll back to top',
+        printTitle: 'Print text',
+        printAria: 'Print the current book',
+        linkCyr: 'Cyrillic numerals converter',
+        linkGlag: 'Glagolitic numerals converter',
         meta: 'Ostrog Bible • Ivan Fyodorov Edition (1581)',
         loading: 'Loading text from repository...',
         loadingShort: 'Loading text...',
@@ -623,6 +1002,7 @@
           vilnius: 'Font: Vilnius (Ostrog)'
         },
         themes: {
+          ios: '📱 iOS',
           sepia: '📜 Parchment',
           light: '☀️ Light',
           dark: '🌙 Dark',
@@ -645,6 +1025,10 @@
         incAria: 'Павялічыць памер шрыфта',
         topTitle: 'У пачатак',
         topAria: 'Пракруціць у пачатак старонкі',
+        printTitle: 'Друкаваць тэкст',
+        printAria: 'Надрукаваць бягучую кнігу',
+        linkCyr: 'Канвертар кірылічных лічбаў',
+        linkGlag: 'Канвертар глаголічных лічбаў',
         meta: 'Астрожская Біблія • Выданне Івана Фёдарава (1581)',
         loading: 'Загрузка тэксту з рэпазітара...',
         loadingShort: 'Загрузка тэксту...',
@@ -679,6 +1063,7 @@
           vilnius: 'Шрыфт: Vilnius (Астрожскі)'
         },
         themes: {
+          ios: '📱 iOS',
           sepia: '📜 Пергамент',
           light: '☀️ Светлая',
           dark: '🌙 Цёмная',
@@ -701,6 +1086,10 @@
         incAria: 'Увеличить размер шрифта',
         topTitle: 'В начало',
         topAria: 'Прокрутить в начало страницы',
+        printTitle: 'Печатать текст',
+        printAria: 'Распечатать текущую книгу',
+        linkCyr: 'Конвертер кириллических цифр',
+        linkGlag: 'Конвертер глаголических цифр',
         meta: 'Острожская Библия • Издание Ивана Фёдорова (1581)',
         loading: 'Загрузка текста из репозитория...',
         loadingShort: 'Загрузка текста...',
@@ -735,6 +1124,7 @@
           vilnius: 'Шрифт: Vilnius (Острожский)'
         },
         themes: {
+          ios: '📱 iOS',
           sepia: '📜 Пергамент',
           light: '☀️ Светлая',
           dark: '🌙 Тёмная',
@@ -757,6 +1147,10 @@
         incAria: 'Увеличи размера на шрифта',
         topTitle: 'Към началото',
         topAria: 'Превърти в началото на страницата',
+        printTitle: 'Печат на текста',
+        printAria: 'Отпечатай текущата книга',
+        linkCyr: 'Конвертор на кирилски цифри',
+        linkGlag: 'Конвертор на глаголически цифри',
         meta: 'Острожка Библия • Издание на Иван Фьодоров (1581)',
         loading: 'Зареждане на текста от хранилището...',
         loadingShort: 'Зареждане на текста...',
@@ -791,6 +1185,7 @@
           vilnius: 'Шрифт: Vilnius (Острожки)'
         },
         themes: {
+          ios: '📱 iOS',
           sepia: '📜 Пергамент',
           light: '☀️ Светла',
           dark: '🌙 Тъмна',
@@ -813,6 +1208,10 @@
         incAria: 'Зголеми големина на фонт',
         topTitle: 'На почеток',
         topAria: 'Скролај на почеток на страницата',
+        printTitle: 'Печати текст',
+        printAria: 'Отпечати ја тековната книга',
+        linkCyr: 'Конвертор на кирилски бројки',
+        linkGlag: 'Конвертор на глаголски бројки',
         meta: 'Острошка Библија • Издание на Иван Фјодоров (1581)',
         loading: 'Се вчитува текстот од складиштето...',
         loadingShort: 'Се вчитува текстот...',
@@ -847,6 +1246,7 @@
           vilnius: 'Фонт: Vilnius (Острошки)'
         },
         themes: {
+          ios: '📱 iOS',
           sepia: '📜 Пергамент',
           light: '☀️ Светла',
           dark: '🌙 Темна',
@@ -869,6 +1269,10 @@
         incAria: 'Повећај величину фонта',
         topTitle: 'На почетак',
         topAria: 'Помери на почетак странице',
+        printTitle: 'Одштампај текст',
+        printAria: 'Одштампај тренутну књигу',
+        linkCyr: 'Конвертор ћириличких цифара',
+        linkGlag: 'Конвертор глагољичких цифара',
         meta: 'Острошка Библија • Издање Ивана Фјодорова (1581)',
         loading: 'Учитавање текста из репозиторијума...',
         loadingShort: 'Учитавање текста...',
@@ -903,6 +1307,7 @@
           vilnius: 'Фонт: Vilnius (Острошки)'
         },
         themes: {
+          ios: '📱 iOS',
           sepia: '📜 Пергамент',
           light: '☀️ Светла',
           dark: '🌙 Тамна',
@@ -925,6 +1330,10 @@
         incAria: 'Povećaj veličinu fonta',
         topTitle: 'Na vrh',
         topAria: 'Pomakni na vrh stranice',
+        printTitle: 'Ispiši tekst',
+        printAria: 'Ispiši trenutnu knjigu',
+        linkCyr: 'Pretvornik ćiriličnih brojki',
+        linkGlag: 'Pretvornik glagoljičnih brojki',
         meta: 'Ostroška Biblija • Izdanje Ivana Fjodorova (1581.)',
         loading: 'Učitavanje teksta iz repozitorija...',
         loadingShort: 'Učitavanje teksta...',
@@ -959,6 +1368,7 @@
           vilnius: 'Font: Vilnius (Ostroški)'
         },
         themes: {
+          ios: '📱 iOS',
           sepia: '📜 Pergament',
           light: '☀️ Svijetla',
           dark: '🌙 Tamna',
@@ -981,6 +1391,10 @@
         incAria: 'Zvětšit velikost písma',
         topTitle: 'Nahoru',
         topAria: 'Přejít na začátek stránky',
+        printTitle: 'Vytisknout text',
+        printAria: 'Vytisknout aktuální knihu',
+        linkCyr: 'Převodník cyrilských číslic',
+        linkGlag: 'Převodník hlaholských číslic',
         meta: 'Ostrožská bible • Vydání Ivana Fjodorova (1581)',
         loading: 'Načítání textu z repozitáře...',
         loadingShort: 'Načítání textu...',
@@ -1015,6 +1429,7 @@
           vilnius: 'Písmo: Vilnius (Ostrožské)'
         },
         themes: {
+          ios: '📱 iOS',
           sepia: '📜 Pergamen',
           light: '☀️ Světlé',
           dark: '🌙 Tmavé',
@@ -1037,6 +1452,10 @@
         incAria: 'Zväčšiť veľkosť písma',
         topTitle: 'Hore',
         topAria: 'Prejsť na začiatok stránky',
+        printTitle: 'Vytlačiť text',
+        printAria: 'Vytlačiť aktuálnu knihu',
+        linkCyr: 'Prevodník cyrilských číslic',
+        linkGlag: 'Prevodník hlaholských číslic',
         meta: 'Ostrožská biblia • Vydanie Ivana Fiodorova (1581)',
         loading: 'Načítavanie textu z repozitára...',
         loadingShort: 'Načítavanie textu...',
@@ -1071,6 +1490,7 @@
           vilnius: 'Písmo: Vilnius (Ostrožské)'
         },
         themes: {
+          ios: '📱 iOS',
           sepia: '📜 Pergamen',
           light: '☀️ Svetlá',
           dark: '🌙 Tmavá',
@@ -1098,7 +1518,8 @@
       { key: 'vilnius', css: "'Vilnius', 'Fedorovsk', 'Ponomar', 'Monomakh', serif" }
     ];
 
-    const THEME_KEYS = ['sepia', 'light', 'dark', 'amber', 'nord', 'forest'];
+    const THEME_KEYS = ['ios', 'sepia', 'light', 'dark', 'amber', 'nord', 'forest'];
+    const DEFAULT_THEME = 'ios';
 
     const langSelect = document.getElementById('langSelect');
     const bookSelect = document.getElementById('bookSelect');
@@ -1120,21 +1541,34 @@
     const footerText = document.getElementById('footerText');
     const pageTitle = document.getElementById('pageTitle');
     const metaDescription = document.getElementById('metaDescription');
+    const themeColorMeta = document.getElementById('themeColorMeta');
+    const menuToggle = document.getElementById('menuToggle');
+    const printBtn = document.getElementById('printBtn');
+    const linkCyr = document.getElementById('linkCyr');
+    const linkGlag = document.getElementById('linkGlag');
 
     let currentLang = localStorage.getItem('ob_lang') || 'uk';
     if (!I18N[currentLang]) currentLang = 'uk';
 
-    let currentTheme = localStorage.getItem('ob_theme') || 'sepia';
-    if (!THEME_KEYS.includes(currentTheme)) currentTheme = 'sepia';
+    // До появи теми iOS «Пергамент» зберігався автоматично для всіх, тому
+    // збережений «sepia» без позначки свідомого вибору вважаємо типовим.
+    let storedTheme = localStorage.getItem('ob_theme');
+    if (storedTheme === 'sepia' && !localStorage.getItem('ob_theme_chosen')) storedTheme = null;
+    let currentTheme = THEME_KEYS.includes(storedTheme) ? storedTheme : DEFAULT_THEME;
 
-    let currentFontSize = parseInt(localStorage.getItem('ob_fontSize'), 10) || 22;
+    let currentFontSize = parseInt(localStorage.getItem('ob_fontSize'), 10) || (window.innerWidth <= 480 ? 19 : 22);
 
     function t() {
       return I18N[currentLang] || I18N.uk;
     }
 
+    function updateThemeColor() {
+      const color = getComputedStyle(document.documentElement).getPropertyValue('--chrome-color').trim();
+      if (color) themeColorMeta.setAttribute('content', color);
+    }
+
     function applyTheme(themeKey) {
-      currentTheme = THEME_KEYS.includes(themeKey) ? themeKey : 'sepia';
+      currentTheme = THEME_KEYS.includes(themeKey) ? themeKey : DEFAULT_THEME;
       if (currentTheme === 'sepia') {
         document.documentElement.removeAttribute('data-theme');
       } else {
@@ -1142,6 +1576,13 @@
       }
       themeSelect.value = currentTheme;
       localStorage.setItem('ob_theme', currentTheme);
+      updateThemeColor();
+    }
+
+    function setMenuOpen(open) {
+      topHeader.classList.toggle('menu-open', open);
+      menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) topHeader.classList.remove('nav-hidden');
     }
 
     function applyFontSize(size) {
@@ -1219,6 +1660,13 @@
       scrollTopBtn.title = dict.topTitle;
       scrollTopBtn.setAttribute('aria-label', dict.topAria);
 
+      menuToggle.title = dict.navAria;
+      menuToggle.setAttribute('aria-label', dict.navAria);
+      printBtn.title = dict.printTitle;
+      printBtn.setAttribute('aria-label', dict.printAria);
+      linkCyr.textContent = dict.linkCyr;
+      linkGlag.textContent = dict.linkGlag;
+
       bookMeta.textContent = dict.meta;
       aboutTitle.textContent = dict.aboutTitle;
 
@@ -1288,17 +1736,23 @@
         scrollTopBtn.classList.remove('visible');
       }
 
-      if (window.innerWidth <= 768) {
-        if (currentScrollY > lastScrollY && currentScrollY > 140) {
-          topHeader.classList.add('nav-hidden');
-        } else {
+      if (!topHeader.classList.contains('menu-open')) {
+        const delta = currentScrollY - lastScrollY;
+        if (currentScrollY <= 0) {
           topHeader.classList.remove('nav-hidden');
+          lastScrollY = currentScrollY;
+        } else if (Math.abs(delta) > 8) {
+          if (delta > 0 && currentScrollY > 140) {
+            topHeader.classList.add('nav-hidden');
+          } else if (delta < 0) {
+            topHeader.classList.remove('nav-hidden');
+          }
+          lastScrollY = currentScrollY;
         }
       } else {
         topHeader.classList.remove('nav-hidden');
+        lastScrollY = currentScrollY;
       }
-
-      lastScrollY = currentScrollY;
     }
 
     window.addEventListener('scroll', updateScrollUI, { passive: true });
@@ -1308,9 +1762,28 @@
     });
 
     langSelect.addEventListener('change', (e) => applyLocalization(e.target.value));
-    bookSelect.addEventListener('change', (e) => loadBook(e.target.value));
+    bookSelect.addEventListener('change', (e) => {
+      loadBook(e.target.value);
+      setMenuOpen(false);
+    });
     fontSelect.addEventListener('change', (e) => applyFontFamily(e.target.value));
-    themeSelect.addEventListener('change', (e) => applyTheme(e.target.value));
+    themeSelect.addEventListener('change', (e) => {
+      localStorage.setItem('ob_theme_chosen', '1');
+      applyTheme(e.target.value);
+    });
+    printBtn.addEventListener('click', () => window.print());
+    menuToggle.addEventListener('click', () => setMenuOpen(!topHeader.classList.contains('menu-open')));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    });
+
+    // Тема iOS сама перемикається між світлою і темною — оновлюємо колір рядка стану
+    const colorSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    if (colorSchemeQuery.addEventListener) {
+      colorSchemeQuery.addEventListener('change', updateThemeColor);
+    } else if (colorSchemeQuery.addListener) {
+      colorSchemeQuery.addListener(updateThemeColor);
+    }
     fontDec.addEventListener('click', () => applyFontSize(currentFontSize - 2));
     fontInc.addEventListener('click', () => applyFontSize(currentFontSize + 2));
 
